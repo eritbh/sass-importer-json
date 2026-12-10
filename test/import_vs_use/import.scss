@@ -2,10 +2,14 @@
 @import "b";
 @import "c";
 @import "d";
+@import "e";
+@import "f";
 
 :root {
 	--a: #{$a};
 	--b: #{$b};
 	--c: #{$c};
 	--d: #{$d};
+	--e: #{$e};
+	--f: #{$f};
 }
