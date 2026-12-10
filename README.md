@@ -1,5 +1,8 @@
 # sass-importer-json
 
+[![NPM Version][badge-npm]][badge-npm-link]
+[![GitHub Actions Workflow Status][badge-gha]][badge-gha-link]
+
 Dart Sass importer for reading values in JSON files (or most other key-value-ish
 files) into Sass/SCSS variables.
 
@@ -125,6 +128,10 @@ const out = compile('style.scss', {
 
 [WTFPL](/LICENSE)
 
+[badge-gha]: https://img.shields.io/github/actions/workflow/status/eritbh/sass-importer-json/build-and-test.yml?branch=main
+[badge-gha-link]: https://github.com/eritbh/sass-importer-json/actions/workflows/build-and-test.yml
+[badge-npm]: https://img.shields.io/npm/v/sass-importer-json
+[badge-npm-link]: https://npmjs.org/package/sass-importer-json
 [json5]: https://www.npmjs.com/package/json5
 [jsonc-parser]: https://www.npmjs.com/package/jsonc-parser
 [node-encodings]: https://nodejs.org/api/buffer.html#buffers-and-character-encodings
