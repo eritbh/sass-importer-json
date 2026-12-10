@@ -1,6 +1,6 @@
 {
 	"name": "sass-importer-json",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Dart Sass importer for reading values in JSON files into Sass/SCSS variables",
 	"type": "module",
 	"main": "dist/index.js",
@@ -23,5 +23,9 @@
 		"@types/sass": "^1.45.0",
 		"dprint": "^0.49.0",
 		"typescript": "^5.7.3"
+	},
+	"allowScripts": {
+		"dprint@0.49.0": true,
+		"@parcel/watcher@2.5.1": true
 	}
 }
