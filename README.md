@@ -5,7 +5,7 @@ files) into Sass/SCSS variables.
 
 ## Usage
 
-    npm install -D --production sass-importer-json
+    npm install --save --production sass-importer-json
 
 The default export is a function which takes an options object and returns an
 importer. Add the returned importer to the `importers` array when you call
