@@ -14,19 +14,39 @@ The default export is a function which takes an options object and returns an
 importer. Add the returned importer to the `importers` array when you call
 `sass.compile` or `sass.compileAsync` from [the Dart Sass JS API][sass-api].
 
+You'll need a build script which invokes Sass's JS API; importers can't be used
+directly from the command line.
+
+```js
+import sass from 'sass';
+import jsonImporter from 'sass-importer-json';
+
+const output = sass.compile('my.scss', {
+	importers: [jsonImporter()],
+});
+
+// handle output however you want...
+```
+
 ### Options
 
 - `extensions`: Defaults to `['.json']`. List of file extensions the importer
   will recognize and attempt to load.
 - `parse`: Defaults to `JSON.parse`, but can be any function which receives file
   contents as a string and returns a value. Its return value will be read as a
-  dict whose entries will become the file's declared Sass variables.
+  dict whose entries will become the file's declared Sass variables. Top-level
+  keys must be valid Sass variable names.
 - `encoding`: Defaults to `'utf-8'` which is almost certainly what you want, but
   you can pass [any encoding Node supports][node-encodings]
 
-### Examples
+A single instance of the importer supports a single `parse` function which can
+be associated with one or more file extensions. To support multiple different
+file formats with their own parsers, create multiple importer instances. See
+[the "Custom Formats" example below](#custom-formats).
 
-#### Basic Usage
+## Examples
+
+### Basic Usage
 
 `build.js`:
 
@@ -72,7 +92,7 @@ $ node build.js
 }
 ```
 
-#### Custom formats
+### Custom formats
 
 With the `parse` and `extensions` options, you can add support for importing
 custom syntaxes like [JSONC][jsonc-parser] or [JSON5][json5], or even completely
