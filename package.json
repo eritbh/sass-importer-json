@@ -13,7 +13,7 @@
 		"fmt:check": "dprint check",
 		"build": "tsc",
 		"test": "node --test",
-		"prepublishOnly": "dprint check && tsc"
+		"prepublishOnly": "dprint check && tsc && node --test"
 	},
 	"author": "eritbh <github+npm@eritbh.me>",
 	"license": "WTFPL",
